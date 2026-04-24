@@ -29,3 +29,9 @@
 .fade {
   color: #888;
 }
+
+.error {
+  color: red;
+  font-size: 16px;
+  margin-top: 10px;
+}

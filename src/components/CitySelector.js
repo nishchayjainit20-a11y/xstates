@@ -9,15 +9,19 @@ const CitySelector = () => {
   const [selectedCountry, setSelectedCountry] = useState("");
   const [selectedState, setSelectedState] = useState("");
   const [selectedCity, setSelectedCity] = useState("");
+  const [countryError, setCountryError] = useState("");
+  const [stateError, setStateError] = useState("");
 
   useEffect(() => {
     axios
       .get("https://crio-location-selector.onrender.com/countries")
       .then((response) => {
         setCountries(response.data);
+        setCountryError("");
       })
       .catch((error) => {
         console.error("Error fetching countries:", error);
+        setCountryError("Failed to load countries");
       });
   }, []);
 
@@ -29,12 +33,18 @@ const CitySelector = () => {
         )
         .then((response) => {
           setStates(response.data);
+          setStateError("");
           setSelectedState(""); // Reset state selection
           setCities([]); // Clear cities
           setSelectedCity(""); // Reset city selection
         })
         .catch((error) => {
           console.error("Error fetching states:", error);
+          setStateError("Failed to load states");
+          setStates([]);
+          setSelectedState("");
+          setCities([]);
+          setSelectedCity("");
         });
     }
   }, [selectedCountry]);
@@ -104,6 +114,8 @@ const CitySelector = () => {
           ))}
         </select>
       </div>
+      {countryError && <p className={styles.error}>{countryError}</p>}
+      {stateError && <p className={styles.error}>{stateError}</p>}
       {selectedCity && (
         <h2 className={styles.result}>
           You selected <span className={styles.highlight}>{selectedCity}</span>,
