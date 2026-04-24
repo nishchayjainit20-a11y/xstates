@@ -14,7 +14,7 @@ const CitySelector = () => {
 
   useEffect(() => {
     axios
-      .get("https://crio-location-selector.onrender.com/countries")
+      .get("https://location-selector.labs.crio.do/countries")
       .then((response) => {
         setCountries(response.data);
         setCountryError("");
@@ -29,7 +29,7 @@ const CitySelector = () => {
     if (selectedCountry) {
       axios
         .get(
-          `https://crio-location-selector.onrender.com/country=${selectedCountry}/states`
+          `https://location-selector.labs.crio.do/country=${selectedCountry}/states`
         )
         .then((response) => {
           setStates(response.data);
@@ -53,7 +53,7 @@ const CitySelector = () => {
     if (selectedCountry && selectedState) {
       axios
         .get(
-          `https://crio-location-selector.onrender.com/country=${selectedCountry}/state=${selectedState}/cities`
+          `https://location-selector.labs.crio.do/country=${selectedCountry}/state=${selectedState}/cities`
         )
         .then((response) => {
           setCities(response.data);
